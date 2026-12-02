@@ -1,0 +1,28 @@
+EMOJI ROAD — OPEN THIS FOLDER IN VS CODE
+
+This is the NEW camera game, not the expense tracker.
+
+1. Open the entire "114 final project - Emoji Road" folder in VS Code.
+2. Follow README.md -> AI-generated technical documentation -> first-time setup.
+3. Keep TWO terminals running: the Python face-analysis server and Expo.
+4. Scan the Expo QR code on your phone. Enter the SERVER URL and PAIRING CODE
+   printed by the Python server, accept the camera notice, and tap Play.
+5. Allow camera access and tap Start my run.
+
+There are no API keys to purchase or code placeholders required to start.
+Your server URL and pairing code are entered in the app, not hardcoded.
+The pairing code changes whenever you restart the Python server.
+
+FILES YOU MUST PERSONALLY COMPLETE:
+README.md: your explanation and links/device details.
+REFLECTION.md: your own unaided reflection.
+prompt_log.md: real prompts, tools/models and personal work.
+TESTING.md: actual phone-test results.
+STUDENT_WORK.md: choose and document a substantial code contribution.
+
+No phone/face accuracy test is claimed unless recorded in TESTING.md.
+The GitHub Actions workflow must run successfully after you push.
+Use Git/GitHub Desktop for upload; do not upload node_modules, .venv or .expo.
+The source-only zip is provided separately if needed.
+
+The old "114 final project" expense-tracker copy has NOT been replaced.

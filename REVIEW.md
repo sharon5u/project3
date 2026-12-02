@@ -4,7 +4,7 @@ This is a self-review by the implementation agent, not an independent fresh-agen
 It documents checked behavior and outstanding risks; it is not evidence of phone testing.
 
 1. [PASS] Source contains a front-camera game with an approaching target, pass/collision
-   feedback, ten rounds, and results (`src/app/play.tsx`, `src/components/road.tsx`).
+   feedback, five rounds, and results (`src/app/play.tsx`, `src/components/road.tsx`).
 2. [PASS] Pure game tests cover strict >60 threshold, two consecutive samples, no double
    points, stale/late results, expiry, pause/resume and termination (`src/lib/game.ts`).
 3. [PASS] Real backend uses MediaPipe face landmarks/blendshapes; scoring rules are

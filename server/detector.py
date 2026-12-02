@@ -24,6 +24,11 @@ class FaceAnalyzer:
             min_face_detection_confidence=.5, min_face_presence_confidence=.5)
         self.detector = mp.tasks.vision.FaceLandmarker.create_from_options(options)
         self.lock = threading.Lock()
+        # Initialize lazy inference work before announcing readiness to the phone.
+        # Synthetic pixels only; no player image is stored or used.
+        self.detector.detect(self.mp.Image(
+            image_format=self.mp.ImageFormat.SRGB,
+            data=np.zeros((320, 320, 3), dtype=np.uint8)))
 
     def close(self):
         self.detector.close()

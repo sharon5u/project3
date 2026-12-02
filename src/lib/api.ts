@@ -16,7 +16,8 @@ export async function request(connection: Connection, path: string, body?: unkno
   const abort = () => controller.abort();
   if (signal?.aborted) controller.abort();
   signal?.addEventListener('abort', abort);
-  const timer = setTimeout(abort, body ? 2200 : 8000);
+  let timedOut = false;
+  const timer = setTimeout(() => { timedOut = true; controller.abort(); }, 8000);
   try {
     const response = await fetch(connection.url + path, { method: body ? 'POST' : 'GET', headers: { Authorization: `Bearer ${connection.token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}), signal: controller.signal });
     if (response.status === 401) throw new Error('The pairing code is incorrect. Reconnect from the start screen.');
@@ -24,7 +25,7 @@ export async function request(connection: Connection, path: string, body?: unkno
     if (!response.ok) throw new Error(`Face service error (${response.status}). Check the server Terminal.`);
     return await response.json();
   } catch (e) {
-    if (e instanceof Error && e.name === 'AbortError') throw new Error('The face service took too long. Check Wi-Fi and retry.');
+    if (timedOut || (e instanceof Error && /abort|timed?\s*out|timeout/i.test(e.name + ' ' + e.message))) throw new Error('The face service took too long. Check Wi-Fi and retry.');
     if (e instanceof TypeError) throw new Error('Cannot reach your computer. Check its address, Wi-Fi, and that the server is running.');
     throw e;
   } finally { clearTimeout(timer); signal?.removeEventListener('abort', abort); }

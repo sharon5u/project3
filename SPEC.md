@@ -1,3 +1,17 @@
+## Song Challenge extension
+
+Voice Road offers Pitch Practice (existing timed mode) or Song Challenge (Jingle Bells chorus). Song notes are in order, not shuffled. Each waits until two matching pitch checks; no countdown or crash. Tolerance is ±85 cents. A repeated note requires a brief breath between matches. Completion does not change Pitch Practice high scores.
+
+## Requested extension — December 2, 2026
+
+- Home screen offers Emoji Road and Voice Road.
+- Emoji Road: five unique supported expressions per shuffled run; no repeat within a run. Existing scoring, camera preview and local face service remain.
+- Voice Road: seven unique natural notes C–B approaching on the road. Choose octave 3 or 4; match pitch within 50 cents for two microphone checks before collision. Dot moves horizontally from lower to higher pitch, with a star at the target. No reference tone plays automatically.
+- Separate persistent high scores (Emoji /5, Voice /7) appear on home and results. Persistence errors must be shown.
+- Voice processing is on the phone, with explicit microphone permission, no saved/uploaded audio, and microphone stopped on pause/exit/background/completion.
+
+The original specification below describes the earlier single-mode implementation.
+
 # Emoji Road — implementation specification
 
 This is an AI-organized implementation plan derived from the student's camera-game

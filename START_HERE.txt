@@ -1,28 +1,53 @@
-EMOJI ROAD — OPEN THIS FOLDER IN VS CODE
+VOICE ROAD OPTIONS
 
-This is the NEW camera game, not the expense tracker.
+Choose Pitch Practice for the existing timed game, or Song Challenge for Jingle Bells.
+Song Challenge waits for each match and gives more pitch leeway. For repeated notes,
+take a tiny breath and sing again. No new packages or Python restart are needed.
+Reload Expo with r if the options do not appear automatically.
 
-1. Open the entire "114 final project - Emoji Road" folder in VS Code.
-2. Follow README.md -> AI-generated technical documentation -> first-time setup.
-3. Keep TWO terminals running: the Python face-analysis server and Expo.
-4. Scan the Expo QR code on your phone. Enter the SERVER URL and PAIRING CODE
-   printed by the Python server, accept the camera notice, and tap Play.
-5. Allow camera access and tap Start my run.
+TWO GAME MODES UPDATE
 
-There are no API keys to purchase or code placeholders required to start.
-Your server URL and pairing code are entered in the app, not hardcoded.
-The pairing code changes whenever you restart the Python server.
+Keep using this same folder. The home screen offers Emoji Road and Voice Road.
+Restart the Expo terminal after the new microphone/storage packages:
+  npx expo start --go --tunnel --clear
 
-FILES YOU MUST PERSONALLY COMPLETE:
-README.md: your explanation and links/device details.
-REFLECTION.md: your own unaided reflection.
-prompt_log.md: real prompts, tools/models and personal work.
-TESTING.md: actual phone-test results.
-STUDENT_WORK.md: choose and document a substantial code contribution.
+Emoji Road: five unique faces; use the Mac service as described below.
+Voice Road: seven unique notes; choose an octave, allow the microphone, and sing/hum.
+The pitch dot moves toward the target star. No Mac face service or pairing is needed
+for Voice Road. Audio stays on the phone. Both modes save their own high score.
 
-No phone/face accuracy test is claimed unless recorded in TESTING.md.
-The GitHub Actions workflow must run successfully after you push.
-Use Git/GitHub Desktop for upload; do not upload node_modules, .venv or .expo.
-The source-only zip is provided separately if needed.
+Phone checks still needed: microphone permission, lower/higher singing, pause/resume,
+backgrounding, complete both modes, close/reopen the app and confirm saved records.
 
-The old "114 final project" expense-tracker copy has NOT been replaced.
+EMOJI ROAD — EXPO GO VERSION (restored December 2)
+
+Keep using this same folder in VS Code. No Apple membership, EAS build, or app
+installation beyond Expo Go is needed. This version uses your Mac for face scoring.
+The experimental on-device source is saved in a separate backup ZIP beside this folder.
+
+Open TWO terminals in this folder in VS Code (Terminal > New Terminal).
+
+Terminal 1 — face service:
+  .venv/bin/python scripts/start_server.py
+
+Wait for "Emoji Road service ready". Keep this terminal open.
+It prints the Server URL and a new pairing code. Keep the pairing code private.
+
+Terminal 2 — Expo:
+  npx expo start --go --tunnel --clear
+
+Scan the QR code with your iPhone camera and open Expo Go.
+In the game, enter the Server URL from Terminal 1 (including http:// and :8000)
+and its pairing code. This URL is NOT Expo's exp:// QR address.
+Read the camera notice, agree, tap Play, allow camera access and tap Start my run.
+The phone and Mac must be able to reach each other on a trusted network.
+Expo's tunnel does not tunnel the Python service. Keep both terminals running.
+
+Edit screens/styles/game rules in VS Code and save to update through Expo Go.
+Python service changes require restarting Terminal 1 and entering the new pairing code.
+
+If opening a fresh download rather than this installed working folder, follow
+README.md's npm/Python/model installation steps first.
+
+Your own README writing, reflection, substantial code contribution, video, portfolio
+and final submission still need your work. Test the game on your actual phone.

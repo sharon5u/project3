@@ -63,7 +63,7 @@ export default function Play() {
         const receivedAt = Date.now();
         if (disposed) return;
         if (response.roundId !== round || response.target !== targetId || typeof response.score !== 'number' || !Number.isFinite(response.score) || response.score < 0 || response.score > 100 || !Number.isInteger(response.faceCount)) throw new Error('Invalid response from the face service.');
-        if (receivedAt - capturedAt > 2500) throw new Error('Face measurements are arriving too slowly. Check the connection and retry.');
+        if (receivedAt - capturedAt > 2500) throw new Error('This camera check arrived too late to count. Keep your Mac awake and retry this face.');
         setMatch(response.faceCount === 1 ? response.score : 0);
         setHint(typeof response.hint === 'string' && response.hint ? response.hint : response.score > 60 ? 'Hold it for one more check…' : 'Keep trying!');
         setGame(current => current ? applySample(current, { score: response.score, faceCount: response.faceCount, round: round!, capturedAt, receivedAt }) : current);
@@ -84,20 +84,20 @@ export default function Play() {
     catch (e) { setError(e instanceof Error ? e.message : 'Could not reconnect.'); }
     finally { setRetrying(false); }
   }
-  if (!connection) return <Page><Copy title>Connect first</Copy><Button title="Back to setup" onPress={() => router.replace('/')} /></Page>;
+  if (!connection) return <Page><Copy title>Connect first</Copy><Button title="Back to setup" onPress={() => router.replace('/connect')} /></Page>;
   if (Platform.OS === 'web') return <Page><Copy title>Play on your phone</Copy><Copy>This version uses native camera snapshots. Open the project in Expo Go on your iPhone or Android phone.</Copy><Button title="Back" onPress={() => router.replace('/')} /></Page>;
   if (!permission) return <Page><ActivityIndicator color={colors.pink} /><Copy>Checking camera permission…</Copy></Page>;
   if (!permission.granted) return <Page><Copy title>Your face is the controller 📸</Copy><Copy>Allow the front camera to play. Snapshots are sent only to your configured computer while a round is running.</Copy><Button title={permission.canAskAgain ? 'Allow camera' : 'Open camera settings'} onPress={() => { void (permission.canAskAgain ? askPermission() : Linking.openSettings()).catch(() => setCameraError('Open your phone Settings to allow the camera.')); }} /><ErrorMessage message={cameraError} /><Button title="Back" secondary onPress={() => router.replace('/')} /></Page>;
   const target = TARGETS.find(t => t.id === targetId);
   return <SafeAreaView style={{ flex: 1, backgroundColor: colors.bg }}><View style={{ flex: 1, paddingHorizontal: 18, paddingTop: 6, paddingBottom: 10, gap: compact ? 6 : 10 }}>
     <View style={styles.row}><Text style={{ color: colors.text, fontWeight: '800', fontSize: 19 }}>Emoji Road</Text><Text style={{ color: colors.yellow, fontWeight: '800', fontSize: 19 }}>★ {game ? points(game) : 0}</Text><Button title="Exit" compact secondary onPress={() => router.replace('/')} /></View>
-    <View style={{ height: game ? (compact ? 100 : 158) : 300, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.panel }}>
+    <View style={{ height: game ? (compact ? 140 : 220) : 300, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.panel }}>
       {foreground && <CameraView ref={camera} facing="front" mirror mode="picture" animateShutter={false} style={{ flex: 1 }} onCameraReady={() => setCameraReady(true)} onMountError={() => { setCameraError('Camera unavailable. Close other camera apps, then reopen the game.'); setGame(current => current ? pause(current) : current); }} />}
       <View pointerEvents="none" style={{ position: 'absolute', top: 12, bottom: 12, width: 110, alignSelf: 'center', borderRadius: 60, borderWidth: 1, borderStyle: 'dashed', borderColor: '#ffffff88' }} />
     </View>
     <ErrorMessage message={cameraError} />
     {!game ? <><Copy title>Ready, face, go.</Copy><Copy>Good light, phone at eye level, one face in the frame. Two strong camera checks earn a point.</Copy><Copy muted>Closed-eyes target: close briefly then open them to see the next round. No need to hold an uncomfortable expression.</Copy><Button title={cameraReady ? 'Start my run →' : 'Opening camera…'} disabled={!cameraReady || !!cameraError} onPress={() => { setMatch(0); setGame(startGame(Date.now())); }} /></> : <>
-      <View style={styles.row}><View style={{ flex: 1 }}><Text style={{ color: colors.text, fontSize: compact ? 20 : 23, fontWeight: '800' }}>{target?.emoji} {target?.name}</Text><Text numberOfLines={1} style={{ color: colors.muted, fontSize: 12 }}>{target?.hint}</Text></View><Text style={{ color: colors.yellow, fontSize: 16 }}>{game.round + 1}/10</Text></View>
+      <View style={styles.row}><View style={{ flex: 1 }}><Text style={{ color: colors.text, fontSize: compact ? 20 : 23, fontWeight: '800' }}>{target?.emoji} {target?.name}</Text><Text numberOfLines={1} style={{ color: colors.muted, fontSize: 12 }}>{target?.hint}</Text></View><Text style={{ color: colors.yellow, fontSize: 16 }}>{game.round + 1}/{game.deck.length}</Text></View>
       <Road game={game} />
       <View style={styles.row}><Text style={{ color: colors.mint, fontSize: 18, fontWeight: '700' }}>{match.toFixed(1)}% match</Text><Text style={{ color: colors.text }}>{game.phase === 'running' ? `${Math.max(0, (game.deadline - now) / 1000).toFixed(1)}s` : game.phase === 'feedback' ? 'Next up…' : 'Paused'}</Text></View>
       <View style={{ height: 8, backgroundColor: colors.line, borderRadius: 4, overflow: 'hidden' }}><View style={{ height: 8, width: `${match}%`, backgroundColor: match > 60 ? colors.mint : colors.pink }} /></View>

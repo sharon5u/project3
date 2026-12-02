@@ -16,7 +16,8 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm run lint
-      - run: npm test
+      - name: Run HW9-style core tests and gameplay regression tests
+        run: npm test
   server:
     runs-on: ubuntu-latest
     steps:
